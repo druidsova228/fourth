@@ -15,6 +15,7 @@ def func_a(arr):
 def func_b(arr):
     print('Сумма: ', np.triu(arr, k=1).sum())
 
+
 def func_c(arr):
     k = 0
     for row in np.triu(arr, k=1):
@@ -23,16 +24,19 @@ def func_c(arr):
                 k += 1
     print('Кол-во:', k)
 
+
 def func_d(arr):
     print('Отсортированный массив:')
     for row in np.sort(arr, axis=0):
-        print(" ".join([f"{n:<4}" for n in row]))
+        print(' '.join([f'{n:<4}' for n in row]))
+
 
 def func_e(arr):
     row_sums = np.sum(arr, axis=1)
     max_idx = np.argmax(row_sums)
 
-    print(f"Строка с наибольшей суммой (индекс = {max_idx}, сумма = {row_sums[max_idx]}): {arr[max_idx]}")
+    print(f'Строка с наибольшей суммой (индекс = {max_idx},'
+        f' сумма = {row_sums[max_idx]}): {arr[max_idx]}')
 
 
 def main():
@@ -48,10 +52,14 @@ def main():
         print('5. Выход!')
         choice: str = input('> ')
         match choice:
-            case "1":
-                height = int(input('Введите кол-во строк\n> '))
-                width = int(input('Введите кол-во столбцов\n> '))
-            case "2":
+            case '1':
+                try:
+                    height = int(input('Введите кол-во строк\n> '))
+                    width = int(input('Введите кол-во столбцов\n> '))
+                except:
+                    print('Некорректный ввод')
+                    continue
+            case '2':
                 if height <= 0 or width <= 0:
                     print('Кол-во строк и столбцов должны быть больше нуля')
                     continue
@@ -62,15 +70,21 @@ def main():
                 print('3. Назад!')
                 create_choice: str = input('> ')
                 match create_choice:
-                    case "1":
-                        arr = []
-                        for i in range(height):
-                            row = []
-                            for j in range(width):
-                                element = int(input(f'Эллемент [{i}, {j}]> '))
-                                row.append(element)
-                            arr.append(row)
-                    case "2":
+                    case '1':
+                        try:
+                            arr = []
+                            for i in range(height):
+                                row = []
+                                for j in range(width):
+                                    element = int(input(f'Эллемент'
+                                        f' [{i}, {j}]> '))
+                                    row.append(element)
+                                arr.append(row)
+                        except:
+                            print('Некорректный ввод')
+                            arr = []
+                            continue
+                    case '2':
                         arr = []
                         for i in range(height):
                             row = []
@@ -78,55 +92,58 @@ def main():
                                 element = randint(0, 100)
                                 row.append(element)
                             arr.append(row)
-                    case "3":
+                    case '3':
                         continue
                     case _:
                         print('Некорректный ввод')
-            case "3":
+            case '3':
                 if arr == []:
                     print('Пустой массив')
                     continue
                 for row in arr:
-                   print(" ".join([f"{n:<4}" for n in row]))
-            case "4":
+                   print(' '.join([f'{n:<4}' for n in row]))
+            case '4':
                 if arr == []:
                     print('Пустой массив')
                     continue
                 print('Выполнить...')
-                print('a. Вычислить сумму элементов каждого столбца и строки.')
-                print('b. Вычислить сумму элементов массива, расположенных выше главной диагонали.')
-                print('c. Найти количество положительных элементов массива, расположенных выше главной диагонали.')
-                print('d. Упорядочить по возрастанию элементы каждого столбца матрицы.')
+                print('a. Вычислить сумму элементов'
+                    ' каждого столбца и строки.')
+                print('b. Вычислить сумму элементов массива,'
+                    ' расположенных выше главной диагонали.')
+                print('c. Найти количество положительных элементов массива,'
+                    ' расположенных выше главной диагонали.')
+                print('d. Упорядочить по возрастанию элементы'
+                    ' каждого столбца матрицы.')
                 print('e. Найти строку с наибольшей суммой элементов..')
                 choice = input('> ').lower()
                 match choice:
                     case 'a':
                         func_a(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'b':
                         func_b(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'c':
                         func_c(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'd':
                         func_d(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
-
                     case 'e':
                         func_e(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case _:
-                        print("Некорректный ввод")
-            case "5":
+                        print('Некорректный ввод')
+            case '5':
                 sys.exit(0)
             case _:
-                print("Некорректный ввод")
+                print('Некорректный ввод')
 
 if __name__ == '__main__':
     main()
