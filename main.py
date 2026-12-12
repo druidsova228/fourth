@@ -49,8 +49,12 @@ def main():
         choice: str = input('> ')
         match choice:
             case "1":
-                height = int(input('Введите кол-во строк\n> '))
-                width = int(input('Введите кол-во столбцов\n> '))
+                try:
+                    height = int(input('Введите кол-во строк\n> '))
+                    width = int(input('Введите кол-во столбцов\n> '))
+                except:
+                    print('Некорректный ввод')
+                    continue
             case "2":
                 if height <= 0 or width <= 0:
                     print('Кол-во строк и столбцов должны быть больше нуля')
@@ -63,13 +67,18 @@ def main():
                 create_choice: str = input('> ')
                 match create_choice:
                     case "1":
-                        arr = []
-                        for i in range(height):
-                            row = []
-                            for j in range(width):
-                                element = int(input(f'Эллемент [{i}, {j}]> '))
-                                row.append(element)
-                            arr.append(row)
+                        try:
+                            arr = []
+                            for i in range(height):
+                                row = []
+                                for j in range(width):
+                                    element = int(input(f'Эллемент [{i}, {j}]> '))
+                                    row.append(element)
+                                arr.append(row)
+                        except:
+                            print('Некорректный ввод')
+                            arr = []
+                            continue
                     case "2":
                         arr = []
                         for i in range(height):
