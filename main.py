@@ -26,13 +26,13 @@ def func_c(arr):
 def func_d(arr):
     print('Отсортированный массив:')
     for row in np.sort(arr, axis=0):
-        print(" ".join([f"{n:<4}" for n in row]))
+        print(' '.join([f'{n:<4}' for n in row]))
 
 def func_e(arr):
     row_sums = np.sum(arr, axis=1)
     max_idx = np.argmax(row_sums)
 
-    print(f"Строка с наибольшей суммой (индекс = {max_idx}, сумма = {row_sums[max_idx]}): {arr[max_idx]}")
+    print(f'Строка с наибольшей суммой (индекс = {max_idx}, сумма = {row_sums[max_idx]}): {arr[max_idx]}')
 
 
 def main():
@@ -48,14 +48,14 @@ def main():
         print('5. Выход!')
         choice: str = input('> ')
         match choice:
-            case "1":
+            case '1':
                 try:
                     height = int(input('Введите кол-во строк\n> '))
                     width = int(input('Введите кол-во столбцов\n> '))
                 except:
                     print('Некорректный ввод')
                     continue
-            case "2":
+            case '1':
                 if height <= 0 or width <= 0:
                     print('Кол-во строк и столбцов должны быть больше нуля')
                     continue
@@ -66,7 +66,7 @@ def main():
                 print('3. Назад!')
                 create_choice: str = input('> ')
                 match create_choice:
-                    case "1":
+                    case '1':
                         try:
                             arr = []
                             for i in range(height):
@@ -79,7 +79,7 @@ def main():
                             print('Некорректный ввод')
                             arr = []
                             continue
-                    case "2":
+                    case '2':
                         arr = []
                         for i in range(height):
                             row = []
@@ -87,17 +87,17 @@ def main():
                                 element = randint(0, 100)
                                 row.append(element)
                             arr.append(row)
-                    case "3":
+                    case '3':
                         continue
                     case _:
                         print('Некорректный ввод')
-            case "3":
+            case '3':
                 if arr == []:
                     print('Пустой массив')
                     continue
                 for row in arr:
-                   print(" ".join([f"{n:<4}" for n in row]))
-            case "4":
+                   print(' '.join([f'{n:<4}' for n in row]))
+            case '4':
                 if arr == []:
                     print('Пустой массив')
                     continue
@@ -131,11 +131,11 @@ def main():
                         print('0. Назад!')
                         input('> ')
                     case _:
-                        print("Некорректный ввод")
-            case "5":
+                        print('Некорректный ввод')
+            case '5':
                 sys.exit(0)
             case _:
-                print("Некорректный ввод")
+                print('Некорректный ввод')
 
 if __name__ == '__main__':
     main()
