@@ -120,23 +120,23 @@ def main():
                 match choice:
                     case 'a':
                         func_a(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'b':
                         func_b(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'c':
                         func_c(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'd':
                         func_d(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case 'e':
                         func_e(arr)
-                        print('0. Назад!')
+                        print('Введите что-угодно, чтобы продолжить')
                         input('> ')
                     case _:
                         print('Некорректный ввод')
